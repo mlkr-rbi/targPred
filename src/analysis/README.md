@@ -53,7 +53,7 @@ The non-coding gene analysis is not part of the current documented workflow.
 1. `loci_EP_counts.R` generates `loci_EP.csv`, an unlisted by-GRB table of disease-associated enhancer-promoter pairs. Multiple testing correction is applied within each GRB (BH); pairs with adjusted p < 0.05 are significant. Pairs are binned by enhancer-TSS distance and counted cumulatively per gene and bin.
 2. `crude_numbers_manuscript_plots.R` computes the summary counts from `web_table.csv` and writes the ring counts to `crude_numbers.txt`. It runs the Wilcoxon test per distance bin and draws the unedited plots. Transcripts with zero promoter expression across samples are excluded.
 3. `generate_fig1a.R` reads the ring counts from `crude_numbers.txt` and draws Fig. 1A, reproducing the manual edits of the published panel (legend labels, call-outs).
-4. `generate_fig1bc.R` reads `loci_EP.csv` with the same data preparation and Wilcoxon test as step 2 and draws Fig. 1B and 1C (1-10^3 bin dropped, `*` where p < 0.05, n per box in the 1C table).
+4. `generate_fig1bc.R` reads `loci_EP.csv` with the same data preparation and Wilcoxon test as step 2 and draws Fig. 1B and 1C (1-10<sup>3</sup> bin dropped, `*` where p < 0.05, n per box in the 1C table).
 5. `generate_fig1.R` assembles the three panels into Fig. 1.
 
 
