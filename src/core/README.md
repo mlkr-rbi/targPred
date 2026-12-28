@@ -12,6 +12,7 @@ The scripts with scheduler directives are to be used in a job scheduling HPC clu
 | `gwas-catalog-download-associations-alt-full.tsv` | TSV | GWAS catalog associations file used to parse SNP, trait, and gene information. For the 2026 run, this is downloaded from `https://ftp.ebi.ac.uk/pub/databases/gwas/releases/2026/02/17/`. | `data/inputs/GWAS_<year>/` |
 | `gwas-catalog-ancestry.tsv` | TSV | GWAS catalog ancestry file used to retain studies from European ancestry. For the 2026 run, this is downloaded from `https://ftp.ebi.ac.uk/pub/databases/gwas/releases/2026/02/17/`. | `data/inputs/GWAS_<year>/` |
 | `gwas-efo-trait-mappings.tsv` | TSV | GWAS-to-EFO trait mappings used when separating multi-trait GWAS rows. For the 2026 run, this is downloaded from `https://ftp.ebi.ac.uk/pub/databases/gwas/releases/2026/02/17/`. | `data/inputs/GWAS_<year>/` |
+| `trait_corrections.tsv` | TSV | Optional per-SNP trait assignments for multi-trait GWAS Catalog studies that list every SNP with every trait. For each study in the file, `gwas_snps_in_grb.R` keeps only the listed SNP–trait pairs and stops if a SNP of that study is not listed. Currently GCST005537 (Ellinghaus et al. 2016, Nat Genet 48:510): 244 SNPs, 589 SNP–trait pairs, from Supplementary Table 3a (union of `PHENO_SBM_RISK` and `PHENO_SBM_PROTECTIVE`). | `src/core/` |
 | `hg19.canFam3.98.50.processed.threshold.grbs.bed` | BED | Main GRB interval dataset. | `data/inputs/` |
 | `hg19.canFam3.tsv` | TSV | GRB target gene annotations. | `data/inputs/` |
 | `genes.hg19.ensembl.rds` | RDS | Ensembl gene coordinates used for gene classification in GRBs. | `data/inputs/` |
@@ -116,6 +117,15 @@ The last step in the targPred workflow is plot production. Two types of plots ar
 ## Run Order and Script Outputs
 
 ### `process_gwas_catalog.R`
+
+Called by `run_PLINK.sh`. Usage: `Rscript src/core/process_gwas_catalog.R <gwas_dir> [year=2026] [out_dir=data/processed] [ancestry_stage=any]`.
+
+Filters, in order:
+
+1. Ancestry: a study is kept if any row of the ancestry file has `BROAD.ANCESTRAL.CATEGORY` exactly `European`. With `ancestry_stage=any` (production), that row can be from the discovery or the replication stage. With `ancestry_stage=initial`, only discovery rows count (sensitivity analysis).
+2. SNPs: SNP-SNP interactions and haplotypes are dropped (` x `, `;` or `,`), only rsIDs are kept, and rows without a SNP or chromosome are dropped.
+
+For release 2026-02-17 the default reproduces the production files byte for byte: 1,061,816 associations go in, and 728,756 associations from 43,498 studies with 317,568 unique SNPs come out. With `initial` the result is 724,336 associations, 42,742 studies and 316,223 SNPs.
 
 Script inputs:
 

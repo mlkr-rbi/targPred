@@ -183,6 +183,34 @@ if (length(unnamed_uris) > 0) {
     stop("Trait URIs without a name: ", paste(unnamed_uris, collapse = ", "))
 }
 
+### Per-SNP trait corrections ####
+# Some multi-trait studies (e.g. GCST005537, Ellinghaus et al. 2016) list every
+# SNP with every trait of the study. trait_corrections.tsv gives the traits each
+# SNP is associated with, taken from the original publication. For the studies
+# in that file, only the listed SNP-trait pairs are kept.
+trait_corrections_fn <- file.path(core_dir, "trait_corrections.tsv")
+if (file.exists(trait_corrections_fn)) {
+    trait_corrections <- read.delim(trait_corrections_fn, colClasses = "character") %>%
+        distinct(STUDY.ACCESSION, SNPS, MAPPED_TRAIT_URI)
+    corrected <- gwas$STUDY.ACCESSION %in% trait_corrections$STUDY.ACCESSION
+    uncovered <- gwas[corrected, ] %>%
+        distinct(STUDY.ACCESSION, SNPS) %>%
+        anti_join(trait_corrections, by = c("STUDY.ACCESSION", "SNPS"))
+    if (nrow(uncovered) > 0) {
+        stop("SNPs of corrected studies missing from trait_corrections.tsv: ",
+             paste(uncovered$STUDY.ACCESSION, uncovered$SNPS, collapse = ", "))
+    }
+    n_before <- sum(corrected)
+    # Filter in place so that the row order of all other studies is unchanged
+    listed <- paste(gwas$STUDY.ACCESSION, gwas$SNPS, gwas$MAPPED_TRAIT_URI) %in%
+        paste(trait_corrections$STUDY.ACCESSION, trait_corrections$SNPS, trait_corrections$MAPPED_TRAIT_URI)
+    gwas <- gwas[!corrected | listed, ]
+    cat("Trait corrections:", trait_corrections_fn, "studies:",
+        paste(unique(trait_corrections$STUDY.ACCESSION), collapse = ", "),
+        "rows before:", n_before, "after:", sum(gwas$STUDY.ACCESSION %in% trait_corrections$STUDY.ACCESSION),
+        "\n", file = log_fn, append = TRUE)
+}
+
 
 # Cat the dimensions of gwas after joining with LD blocks and separating traits
 cat("Dimensions of gwas after separating traits:", dim(gwas), "\n", file = file.path(data_dir, "processed/logs", "gwas_snps_in_grb.txt"), append = TRUE)

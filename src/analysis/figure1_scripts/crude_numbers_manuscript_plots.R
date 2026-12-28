@@ -43,15 +43,15 @@ loci_EP_fn <- file.path(outputs, "loci_EP.csv")
 #LOG file
 log_fn <- file.path(project_dir, processed_dir, "logs", "crude_numbers.txt")
 
-# - /home/katarina/MyProjects/targPred/data/processed/targPred_exploration_cumulative_enhancer_df.rds
-# - /home/katarina/MyProjects/targPred/data/outputs/byGRB_list_twosided.rds
-# - /home/katarina/MyProjects/targPred/data/inputs/hg19.canFam3.tsv
-# - /home/katarina/MyProjects/targPred/data/processed/empP_files_twosided/
+# - /path/to/data/processed/targPred_exploration_cumulative_enhancer_df.rds
+# - /path/to/data/outputs/byGRB_list_twosided.rds
+# - /path/to/data/inputs/hg19.canFam3.tsv
+# - /path/to/data/processed/empP_files_twosided/
 #
 # OUTPUT FILES:
-# - /home/katarina/MyProjects/targPred/data/outputs/targPred_exploration/nested_pie_plot_white_v1.pdf
-# - /home/katarina/MyProjects/targPred/data/outputs/targPred_exploration/number_of_enhancers_cumulative_binned_distance_target_gene_v3.pdf
-# - /home/katarina/MyProjects/targPred/data/outputs/targPred_exploration/number_of_enhancers_cumulative_binned_distance_target_gene_test.csv
+# - /path/to/data/outputs/targPred_exploration/nested_pie_plot_white_v1.pdf
+# - /path/to/data/outputs/targPred_exploration/number_of_enhancers_cumulative_binned_distance_target_gene_v3.pdf
+# - /path/to/data/outputs/targPred_exploration/number_of_enhancers_cumulative_binned_distance_target_gene_test.csv
 
 # LOAD DATA
 gwas <- read.csv(gwas_fn)

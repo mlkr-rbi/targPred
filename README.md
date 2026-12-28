@@ -12,8 +12,6 @@ Main results are available through the targPred website:
 http://targpred.irb.hr/
 ```
 
-Paper: TODO add manuscript/preprint/publication link.
-
 ## Inputs and Outputs
 
 Detailed inputs and outputs are documented in the subfolder README files:
@@ -36,8 +34,6 @@ At a high level, required inputs are stored under `data/inputs/`, intermediate f
 - `data/plots/`: generated plots.
 
 ## Dependencies / Environment
-
-TODO: add Docker or container image details.
 
 The workflow currently uses containerized execution in several job scripts. Some scripts are intended to be submitted to a job scheduler and include scheduler directives.
 
@@ -72,4 +68,3 @@ See the subfolder documentation for specific commands, expected inputs, and expe
 
 The documented workflow focuses on `src/empP`, `src/core`, and the active analysis folders under `src/analysis`.
 
-Large data files, generated outputs, local logs, keys, and local environment folders should not be committed to GitHub unless explicitly intended.
