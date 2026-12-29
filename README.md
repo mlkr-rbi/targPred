@@ -45,6 +45,8 @@ External tools used by the workflow include:
 - R / Rscript
 - a job scheduler environment for selected shell scripts
 
+A Dockerfile is provided to build a container with the dependencies required to run the core workflow.
+
 ## How to Run the Analysis
 
 Run the workflow in this order:
